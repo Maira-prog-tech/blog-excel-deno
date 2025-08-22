@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-blog"></i>
+                    Blog Manager
+                </h1>
+                <p class="subtitle">Управление статьями блога</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Create Article Form -->
+            <section class="create-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus-circle"></i> Создать статью</h2>
+                    </div>
+                    <form id="articleForm" class="article-form">
+                        <div class="form-group">
+                            <label for="title">Заголовок</label>
+                            <input type="text" id="title" name="title" placeholder="Введите заголовок статьи" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="content">Содержание</label>
+                            <textarea id="content" name="content" placeholder="Введите содержание статьи" rows="6" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                <span id="submitText">Создать статью</span>
+                            </button>
+                            <button type="button" id="cancelEdit" class="btn btn-secondary" style="display: none;">
+                                <i class="fas fa-times"></i>
+                                Отменить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Articles List -->
+            <section class="articles-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list"></i> Статьи</h2>
+                        <button id="refreshBtn" class="btn btn-outline">
+                            <i class="fas fa-sync-alt"></i>
+                            Обновить
+                        </button>
+                    </div>
+                    <div id="articlesContainer" class="articles-container">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Загрузка статей...
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <i class="notification-icon"></i>
+            <span class="notification-message"></span>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Подтверждение удаления</h3>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что хотите удалить эту статью?</p>
+                <p class="article-title-preview"></p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmDelete" class="btn btn-danger">
+                    <i class="fas fa-trash"></i>
+                    Удалить
+                </button>
+                <button id="cancelDelete" class="btn btn-secondary">
+                    <i class="fas fa-times"></i>
+                    Отменить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
