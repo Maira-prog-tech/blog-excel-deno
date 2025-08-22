@@ -1,4 +1,4 @@
-import { Router, type Context } from "oak";
+import { Router, Context } from "https://deno.land/x/oak@v12.6.1/mod.ts";
 import { getArticles, postArticle, putArticle, deleteArticleById } from "../controllers/articles_controller.ts";
 
 const router = new Router();

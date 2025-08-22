@@ -1,4 +1,4 @@
-import type { RouterContext } from "oak";
+import { Context, RouterContext } from "https://deno.land/x/oak@v12.6.1/mod.ts";
 import { createArticle, deleteArticle, listArticles, updateArticle } from "../services/articles_service.ts";
 
 export async function postArticle(ctx: RouterContext<"/articles">) {

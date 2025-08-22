@@ -1,5 +1,4 @@
-// @deno-types="https://esm.sh/xlsx@0.18.5/types/index.d.ts"
-import * as XLSX from "https://esm.sh/xlsx@0.18.5";
+import * as XLSX from "xlsx";
 import { join } from "https://deno.land/std@0.224.0/path/mod.ts";
 import { ensureDir } from "https://deno.land/std@0.224.0/fs/mod.ts";
 import type { Article } from "../models/article.ts";

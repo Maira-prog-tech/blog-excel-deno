@@ -1,4 +1,4 @@
-import { Application, type Context, type Next } from "oak";
+import { Application, Context, Next } from "https://deno.land/x/oak@v12.6.1/mod.ts";
 import router from "./routes/index.ts";
 
 const app = new Application();
